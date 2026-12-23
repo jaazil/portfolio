@@ -43,7 +43,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
 
   <!-- Modular Stylesheet (cache-busted) -->
-  <link rel="stylesheet" href="css/styles.css?v=20261223s">
+  <link rel="stylesheet" href="css/styles.css?v=20261223t">
 </head>
 <body>
 
@@ -154,18 +154,6 @@
 
     </div>
   </section>
-
-  <!-- Fluid Scroll Bridge connecting Home -> About (zero photo teleport, pure liquid wave + beam) -->
-  <div class="home-about-bridge" id="homeAboutBridge" aria-hidden="true">
-    <svg class="bridge-wave" viewBox="0 0 1440 96" preserveAspectRatio="none">
-      <path class="bridge-wave-back" d="M0,48 C240,94 480,8 720,52 C960,96 1200,14 1440,46 L1440,96 L0,96 Z"/>
-      <path class="bridge-wave-front" d="M0,62 C280,18 520,92 800,50 C1080,12 1280,80 1440,54"/>
-    </svg>
-    <div class="bridge-thread">
-      <span class="bridge-thread-fill"></span>
-      <span class="bridge-thread-dot"></span>
-    </div>
-  </div>
 
   <!-- ========================================================================
        2. ABOUT SECTION — EDITORIAL REFERENCE LAYOUT
@@ -956,11 +944,32 @@
   </section>
 </main>
 
+<!-- Real-Time Gooey Liquid Droplet Bridge (connects Home oval -> About oval on scroll) -->
+<svg class="liquid-drip-overlay" id="liquidDripOverlay" aria-hidden="true">
+  <defs>
+    <filter id="liquidGoo" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="11" result="blur"/>
+      <feColorMatrix in="blur" mode="matrix"
+        values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="goo"/>
+      <feBlend in="SourceGraphic" in2="goo" mode="normal"/>
+    </filter>
+  </defs>
+  <g filter="url(#liquidGoo)" class="liquid-drip-group">
+    <circle id="dripAnchorTop" cx="-200" cy="-200" r="0"/>
+    <circle id="dripNeck1"     cx="-200" cy="-200" r="0"/>
+    <circle id="dripNeck2"     cx="-200" cy="-200" r="0"/>
+    <circle id="dripDrop"      cx="-200" cy="-200" r="0"/>
+    <circle id="dripTrail"     cx="-200" cy="-200" r="0"/>
+    <circle id="dripAnchorBot" cx="-200" cy="-200" r="0"/>
+  </g>
+  <circle id="dripRipple" class="liquid-drip-ripple" cx="-200" cy="-200" r="0"/>
+</svg>
+
 <div class="copy-toast" id="copyToast" role="status" aria-live="polite">
   <span class="copy-toast-dot" aria-hidden="true"></span>
   <span id="copyToastText">Copied jaaziloffl@gmail.com</span>
 </div>
 
-<script src="js/main.js?v=20261223s" defer></script>
+<script src="js/main.js?v=20261223t" defer></script>
 </body>
 </html>
