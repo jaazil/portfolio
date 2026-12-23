@@ -357,17 +357,37 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3 & 6. Scroll-linked Experience Timeline Rail Fill + Floating Icon Parallax
+  // 3 & 6. Scroll-linked Experience Timeline Rail Fill + Floating Icon Parallax + Home->About Fluid Bridge
   const expTimeline = document.querySelector('.exp-timeline');
   const expNodes = Array.from(document.querySelectorAll('.exp-timeline .exp-node'));
   const floatIcons = Array.from(document.querySelectorAll('.platforms-glass-layer .glass-float-icon'));
+  const homeAboutBridge = document.getElementById('homeAboutBridge');
+  const heroStage = document.querySelector('#home .hero-stage');
 
-  if (!reducedMotion && (expTimeline || floatIcons.length)) {
+  if (!reducedMotion && (expTimeline || floatIcons.length || homeAboutBridge)) {
     let scrollTicking = false;
 
     function updateScrollEffects() {
       scrollTicking = false;
       const vh = window.innerHeight || 900;
+
+      // Home -> About fluid organic wave & connecting thread + gentle hero depth glide
+      if (homeAboutBridge) {
+        const bRect = homeAboutBridge.getBoundingClientRect();
+        const startY = vh * 0.96;
+        const endY = vh * 0.28;
+        const p = Math.max(0, Math.min(1, (startY - bRect.top) / Math.max(1, startY - endY)));
+        homeAboutBridge.style.setProperty('--bridge-p', p.toFixed(3));
+        homeAboutBridge.style.setProperty('--wave-x', `${((p - 0.5) * 64).toFixed(1)}px`);
+        homeAboutBridge.style.setProperty('--wave-sy', `${(0.76 + Math.sin(p * Math.PI) * 0.42).toFixed(3)}`);
+      }
+
+      if (heroStage) {
+        const sy = Math.max(0, window.scrollY || 0);
+        const hp = Math.max(0, Math.min(1, sy / Math.max(420, vh * 0.72)));
+        heroStage.style.transform = hp > 0.002 ? `translate3d(0, ${(hp * -26).toFixed(1)}px, 0) scale(${(1 - hp * 0.025).toFixed(4)})` : '';
+        heroStage.style.opacity = hp > 0.002 ? `${(1 - hp * 0.22).toFixed(3)}` : '';
+      }
 
       // 3. Experience timeline progress fill & node lighting
       if (expTimeline) {

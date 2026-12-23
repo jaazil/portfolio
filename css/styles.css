@@ -2444,6 +2444,120 @@ body::before {
   opacity: 0.55;
 }
 
+/* ==========================================================================
+   FLUID SCROLL BRIDGE (HOME -> ABOUT, LIQUID WAVE + CONNECTING BEAM)
+   ========================================================================== */
+.home-about-bridge {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  margin-top: -12px;
+  margin-bottom: -1px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2;
+  --bridge-p: 0;
+  --wave-x: 0px;
+  --wave-sy: 1;
+}
+
+#about.section-divider {
+  border-top-color: transparent;
+}
+
+.bridge-wave {
+  position: absolute;
+  inset: 0;
+  width: 120%;
+  left: -10%;
+  height: 100%;
+  transform: translate3d(var(--wave-x), 0, 0) scaleY(var(--wave-sy));
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.bridge-wave-back {
+  fill: var(--accent);
+  opacity: 0.08;
+}
+
+[data-theme="light"] .bridge-wave-back {
+  opacity: 0.11;
+}
+
+.bridge-wave-front {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  opacity: 0.42;
+}
+
+.bridge-thread {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+}
+
+[data-theme="light"] .bridge-thread {
+  background: rgba(219, 39, 119, 0.14);
+}
+
+.bridge-thread-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, transparent 0%, var(--accent) 100%);
+  transform: scaleY(var(--bridge-p));
+  transform-origin: top center;
+  box-shadow: 0 0 14px var(--accent-soft);
+  will-change: transform;
+}
+
+.bridge-thread-dot {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--bridge-p) * 92px);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  transform: translate(-50%, -50%) scale(calc(0.4 + var(--bridge-p) * 0.7));
+  box-shadow: 0 0 14px var(--accent);
+  opacity: calc(var(--bridge-p) * 1.15);
+  will-change: top, transform, opacity;
+}
+
+#home .hero-stage {
+  will-change: transform, opacity;
+}
+
+@media (max-width: 768px) {
+  .home-about-bridge {
+    height: 64px;
+  }
+  .bridge-thread-dot {
+    top: calc(var(--bridge-p) * 64px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-about-bridge {
+    --bridge-p: 1;
+    --wave-x: 0px;
+    --wave-sy: 1;
+  }
+  #home .hero-stage {
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
