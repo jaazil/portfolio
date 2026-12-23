@@ -2425,6 +2425,81 @@ a.c-card:hover {
   }
 }
 
+/* ==========================================================================
+   SUBTLE EDITORIAL DESIGN ELEMENTS (DOT-GRID TEXTURE + SECTION WATERMARKS)
+   ========================================================================== */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+  opacity: 0.65;
+}
+
+[data-theme="light"] body::before {
+  background-image: radial-gradient(rgba(219, 39, 119, 0.085) 1px, transparent 1px);
+  opacity: 0.55;
+}
+
+/* Minimal faint watermark numbers beside non-Home sections (01 -> 07) */
+#about .container,
+#expertise .container,
+#software .container,
+#platforms .container,
+#experience .container,
+#education .container,
+#contact .container {
+  position: relative;
+}
+
+#about .container::before,
+#expertise .container::before,
+#software .container::before,
+#platforms .container::before,
+#experience .container::before,
+#education .container::before,
+#contact .container::before {
+  position: absolute;
+  top: -18px;
+  right: 28px;
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 9vw, 7.6rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  opacity: 0.065;
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+#about .container::before      { content: "01"; }
+#expertise .container::before  { content: "02"; }
+#software .container::before   { content: "03"; }
+#platforms .container::before  { content: "04"; }
+#experience .container::before { content: "05"; }
+#education .container::before  { content: "06"; }
+#contact .container::before    { content: "07"; }
+
+@media (max-width: 768px) {
+  #about .container::before,
+  #expertise .container::before,
+  #software .container::before,
+  #platforms .container::before,
+  #experience .container::before,
+  #education .container::before,
+  #contact .container::before {
+    top: -10px;
+    right: 16px;
+    font-size: 3.4rem;
+    opacity: 0.06;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
