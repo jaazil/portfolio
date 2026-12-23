@@ -2,7 +2,7 @@
    MOHAMMED JAAZIL V — PORTFOLIO REDESIGN
    Protected Design System:
      - Palette: Dark #1a1a1b grainy charcoal + #d0ff71 electric lime (default)
-                Light #f5f5f3 studio off-white + #5e67e6 indigo accent
+                Light #fdf4f7 blush-white + #db2777 rose pink accent
      - Fonts:   Antonio (Display / Headings) + Inter (Body / UI) [LOCKED]
      - Hero:    Exact 3-part Portavia composition + shapeless morphing blob
                 portrait + stationary Hi/wave badge + zero-bounce Dynamic Island
@@ -59,7 +59,7 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --bg-page: #f5f5f3;
+  --bg-page: #fdf4f7;
   --bg-deep: #ecece8;
   --bg-card: #ffffff;
   --bg-card-inner: #f7f7f5;
@@ -73,18 +73,18 @@
   --border: rgba(31, 31, 33, 0.11);
   --border-strong: rgba(31, 31, 33, 0.24);
 
-  --accent: #5e67e6;
+  --accent: #db2777;
   --accent-ink: #ffffff;
-  --accent-soft: rgba(94, 103, 230, 0.1);
-  --accent-border: rgba(94, 103, 230, 0.3);
+  --accent-soft: rgba(219, 39, 119, 0.1);
+  --accent-border: rgba(219, 39, 119, 0.3);
 
   --avail-dot: #0bde66;
 
   --nav-cta-bg: #1a1a1b;
   --nav-cta-ink: #ffffff;
 
-  --blob-grad: linear-gradient(135deg, #5e67e6 0%, #818cf8 55%, #4f46e5 100%);
-  --blob-shadow: 0 22px 58px rgba(94, 103, 230, 0.28);
+  --blob-grad: linear-gradient(135deg, #ec4899 0%, #f472b6 55%, #db2777 100%);
+  --blob-shadow: 0 22px 58px rgba(219, 39, 119, 0.28);
 
   --grain-opacity: 0.04;
   --shadow-card: 0 20px 46px -20px rgba(0, 0, 0, 0.12);
@@ -394,7 +394,7 @@ textarea:focus-visible {
 }
 
 [data-theme="light"] #navbar .nav-pill::after {
-  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 48%, rgba(94, 103, 230, 0.14) 55%, transparent 78%);
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.55) 48%, rgba(219, 39, 119, 0.14) 55%, transparent 78%);
 }
 
 #navbar .nav-pill.is-morphing::after {
@@ -977,7 +977,7 @@ textarea:focus-visible {
 
 [data-theme="light"] .about-portrait-static {
   border-color: #ffffff;
-  box-shadow: 0 20px 48px rgba(94, 103, 230, 0.24);
+  box-shadow: 0 20px 48px rgba(219, 39, 119, 0.24);
 }
 
 .about-portrait-static img {
@@ -1491,8 +1491,8 @@ textarea:focus-visible {
 }
 
 [data-theme="light"] .glass-float-icon {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(94, 103, 230, 0.08) 60%, rgba(255, 255, 255, 0.3) 100%);
-  border-color: rgba(94, 103, 230, 0.18);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.65) 0%, rgba(219, 39, 119, 0.08) 60%, rgba(255, 255, 255, 0.3) 100%);
+  border-color: rgba(219, 39, 119, 0.18);
   opacity: 0.4;
 }
 
@@ -2629,8 +2629,8 @@ a.c-card:hover {
 
 [data-theme="light"] .ambient-aurora {
   background:
-    radial-gradient(40% 35% at 18% 20%, rgba(94, 103, 230, 0.08), transparent 70%),
-    radial-gradient(38% 36% at 84% 62%, rgba(94, 103, 230, 0.055), transparent 72%),
+    radial-gradient(40% 35% at 18% 20%, rgba(219, 39, 119, 0.085), transparent 70%),
+    radial-gradient(38% 36% at 84% 62%, rgba(236, 72, 153, 0.06), transparent 72%),
     radial-gradient(32% 30% at 52% 88%, rgba(15, 23, 42, 0.035), transparent 70%);
 }
 
@@ -2757,7 +2757,7 @@ html.is-theme-switching .organic-blob-backdrop {
 [data-theme="light"] .exp-summary-card::before {
   background: radial-gradient(
     320px circle at var(--mx) var(--my),
-    rgba(94, 103, 230, 0.11),
+    rgba(219, 39, 119, 0.12),
     rgba(255, 255, 255, 0.25) 36%,
     transparent 70%
   );

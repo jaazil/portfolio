@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
     if (themeMeta) {
-      themeMeta.setAttribute('content', theme === 'light' ? '#f5f5f3' : '#1a1a1b');
+      themeMeta.setAttribute('content', theme === 'light' ? '#fdf4f7' : '#1a1a1b');
     }
     if (themeToggle) {
       themeToggle.setAttribute('aria-label', theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode');
