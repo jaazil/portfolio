@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>CV — Mohammed Jaazil V | Accounts Executive &amp; E-commerce Specialist</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <style>
+    :root {
+      --bg: #0f1013;
+      --bg-glow: radial-gradient(circle at 12% 8%, rgba(208, 255, 113, 0.09), transparent 36%),
+                 radial-gradient(circle at 88% 14%, rgba(255, 255, 255, 0.05), transparent 32%);
+      --sheet-bg: rgba(24, 25, 30, 0.86);
+      --panel-bg: rgba(255, 255, 255, 0.035);
+      --text: #f5f6f8;
+      --muted: #a6aab5;
+      --accent: #d0ff71;
+      --accent-soft: rgba(208, 255, 113, 0.13);
+      --accent-ink: #101214;
+      --border: rgba(255, 255, 255, 0.11);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --font-display: 'Antonio', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    }
+
+    [data-theme="light"] {
+      --bg: #eceff4;
+      --bg-glow: radial-gradient(circle at 10% 6%, rgba(79, 70, 229, 0.08), transparent 36%),
+                 radial-gradient(circle at 90% 10%, rgba(15, 23, 42, 0.04), transparent 30%);
+      --sheet-bg: #ffffff;
+      --panel-bg: #f6f7fb;
+      --text: #111827;
+      --muted: #4b5563;
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.09);
+      --accent-ink: #ffffff;
+      --border: rgba(17, 24, 39, 0.11);
+      --border-strong: rgba(17, 24, 39, 0.18);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      background-image: var(--bg-glow);
+      background-attachment: fixed;
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 18px 68px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.28s ease, color 0.28s ease;
+    }
+
+    /* Floating Toolbar */
+    .toolbar {
+      max-width: 980px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--sheet-bg);
+      color: var(--text);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 8px 22px rgba(0,0,0,0.18); }
+
+    .btn-accent {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+
+    .btn-accent:hover { filter: brightness(0.95); }
+
+    /* Executive CV Sheet */
+    .sheet {
+      max-width: 980px;
+      margin: 0 auto;
+      background: var(--sheet-bg);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.38);
+    }
+
+    [data-theme="light"] .sheet {
+      box-shadow: 0 22px 60px rgba(15, 23, 42, 0.1);
+    }
+
+    /* Accent Top Ribbon */
+    .top-ribbon {
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent) 0%, rgba(255,255,255,0.4) 60%, var(--accent) 100%);
+    }
+
+    [data-theme="light"] .top-ribbon {
+      background: linear-gradient(90deg, var(--accent) 0%, #818cf8 55%, #111827 100%);
+    }
+
+    /* Executive Hero Header (no photo — clean ATS-friendly executive style) */
+    .cv-hero {
+      padding: 36px 42px 30px;
+      display: block;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 56%);
+    }
+
+    .cv-hero-content {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cv-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .cv-kicker-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .cv-name {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 3.45rem);
+      font-weight: 700;
+      line-height: 0.96;
+      letter-spacing: -0.015em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .cv-role {
+      margin-top: 8px;
+      font-size: 1.06rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .cv-tagline {
+      margin-top: 3px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .cv-quick-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .meta-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .meta-chip i { color: var(--accent); font-size: 0.76rem; }
+
+    /* Main Asymmetric Body */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+    }
+
+    /* Left Sidebar */
+    .cv-sidebar {
+      padding: 30px 26px 34px;
+      border-right: 1px solid var(--border);
+      background: var(--panel-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    /* Right Content */
+    .cv-main {
+      padding: 30px 36px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 13px;
+    }
+
+    .sec-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+
+    .sec-title {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    /* Profile Summary */
+    .summary-box {
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.66;
+    }
+
+    /* Core Competencies in Main as 2x2 stylish cards */
+    .comp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .comp-card {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--panel-bg);
+      border: 1px solid var(--border);
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .comp-card-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .comp-tags {
+      font-size: 0.81rem;
+      color: var(--text);
+      line-height: 1.48;
+    }
+
+    /* Experience Timeline */
+    .exp-banner {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, var(--panel-bg) 100%);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .exp-role { font-size: 1.06rem; font-weight: 700; color: var(--text); }
+    .exp-org { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+    .exp-badge {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--accent), var(--border));
+    }
+
+    .tl-group {
+      position: relative;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .tl-node {
+      position: absolute;
+      left: -21px;
+      top: 5px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+
+    .tl-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+
+    .tl-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.845rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .tl-list li {
+      position: relative;
+      padding-left: 14px;
+    }
+
+    .tl-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.85;
+    }
+
+    /* Sidebar Education Cards */
+    .edu-card {
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.02);
+      margin-bottom: 10px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    [data-theme="light"] .edu-card { background: #ffffff; }
+    .edu-card:last-child { margin-bottom: 0; }
+
+    .edu-pill {
+      display: inline-block;
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .edu-name { font-size: 0.86rem; font-weight: 700; color: var(--text); line-height: 1.32; }
+    .edu-inst { font-size: 0.77rem; color: var(--muted); margin-top: 3px; line-height: 1.38; }
+
+    /* Sidebar Skill Groups */
+    .skill-group { margin-bottom: 13px; break-inside: avoid; page-break-inside: avoid; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .pill-wrap { display: flex; flex-wrap: wrap; gap: 5px; }
+    .skill-pill {
+      padding: 4px 9px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.03);
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    [data-theme="light"] .skill-pill { background: #ffffff; }
+
+    /* Signature Footer Strip */
+    .cv-foot {
+      padding: 18px 42px 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      background: var(--panel-bg);
+    }
+
+    .cv-foot-text { font-size: 0.78rem; color: var(--muted); }
+    .cv-foot-sig {
+      display: inline-block;
+      width: 132px;
+      height: 88px;
+      background-color: var(--accent);
+      -webkit-mask-image: url('assets/signature.png');
+      mask-image: url('assets/signature.png');
+      -webkit-mask-size: contain;
+      mask-size: contain;
+      -webkit-mask-repeat: no-repeat;
+      mask-repeat: no-repeat;
+      -webkit-mask-position: right center;
+      mask-position: right center;
+      opacity: 0.94;
+      transition: background-color 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @media (max-width: 820px) {
+      body { padding: 14px 10px 44px; }
+      .cv-hero { grid-template-columns: 1fr; padding: 26px 22px; gap: 18px; }
+      .cv-body { grid-template-columns: 1fr; }
+      .cv-sidebar { border-right: none; border-bottom: 1px solid var(--border); padding: 22px; }
+      .cv-main { padding: 24px 22px; }
+      .comp-grid { grid-template-columns: 1fr; }
+      .cv-foot { padding: 18px 22px; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 10mm 11mm; }
+      body { background: #ffffff !important; background-image: none !important; color: #111827 !important; padding: 0; font-size: 9.2pt; }
+      .toolbar { display: none !important; }
+      .sheet {
+        max-width: 100%;
+        background: #ffffff !important;
+        border: 1px solid #e5e7eb !important;
+        border-radius: 8px !important;
+        box-shadow: none !important;
+      }
+      .top-ribbon { background: #111827 !important; height: 4px; }
+      .cv-hero { padding: 20px 24px 16px; background: #f8fafc !important; border-bottom-color: #d1d5db !important; display: block; }
+      .cv-body { grid-template-columns: 235px minmax(0, 1fr); }
+      .cv-sidebar { background: #f8fafc !important; border-right-color: #d1d5db !important; padding: 18px 16px; gap: 18px; }
+      .cv-main { padding: 18px 22px; gap: 18px; }
+      .cv-name, .cv-role, .sec-title, .exp-role, .tl-title, .edu-name, .skill-pill, .comp-tags, .meta-chip { color: #111827 !important; }
+      .cv-kicker, .sec-icon, .comp-card-title, .edu-pill, .meta-chip i { color: #1f2937 !important; background: #e5e7eb !important; }
+      .cv-kicker-dot, .tl-node, .tl-list li::before { background: #111827 !important; box-shadow: none !important; }
+      .exp-badge { background: #111827 !important; color: #ffffff !important; }
+      .summary-box, .comp-card, .exp-banner, .edu-card, .skill-pill, .meta-chip { border-color: #d1d5db !important; background: #ffffff !important; }
+      .summary-box { border-left-color: #111827 !important; }
+      .tl-list, .cv-tagline, .exp-org, .edu-inst, .cv-foot-text, .summary-box { color: #374151 !important; }
+      .cv-foot { padding: 12px 24px; background: #f8fafc !important; border-top-color: #d1d5db !important; }
+      .cv-foot-sig { background-color: #111827 !important; height: 52px; width: 78px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <a href="index.html" class="btn">
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Back to Portfolio
+    </a>
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="cvThemeBtn" aria-label="Toggle theme">
+        <i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i> Theme
+      </button>
+      <button type="button" class="btn btn-accent" onclick="window.print()">
+        <i class="fa-solid fa-print" aria-hidden="true"></i> Print / Save as PDF
+      </button>
+    </div>
+  </div>
+
+  <main class="sheet">
+    <div class="top-ribbon" aria-hidden="true"></div>
+
+    <!-- Hero Header -->
+    <header class="cv-hero">
+      <div>
+        <div class="cv-kicker">
+          <span class="cv-kicker-dot" aria-hidden="true"></span> Curriculum Vitae &middot; Kerala, India
+        </div>
+        <h1 class="cv-name">Mohammed Jaazil V</h1>
+        <p class="cv-role">Accounts Executive &amp; E-commerce Specialist</p>
+        <p class="cv-tagline">Accounting Operations &middot; GST Compliance &middot; Marketplace Reconciliation &middot; MIS Reporting</p>
+        <div class="cv-quick-meta">
+          <a href="tel:+916238100041" class="meta-chip"><i class="fa-solid fa-phone" aria-hidden="true"></i> +91 62381 00041</a>
+          <a href="mailto:jaaziloffl@gmail.com" class="meta-chip"><i class="fa-regular fa-envelope" aria-hidden="true"></i> jaaziloffl@gmail.com</a>
+          <a href="https://www.linkedin.com/in/mohammedjaazil-v" target="_blank" rel="noopener noreferrer" class="meta-chip"><i class="fa-brands fa-linkedin" aria-hidden="true"></i> linkedin.com/in/mohammedjaazil-v</a>
+          <a href="https://jaazil.github.io/portfolio/" target="_blank" rel="noopener noreferrer" class="meta-chip"><i class="fa-solid fa-globe" aria-hidden="true"></i> jaazil.github.io/portfolio</a>
+          <span class="meta-chip"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Melmuri, Malappuram</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Asymmetric Two-Column Executive Layout -->
+    <div class="cv-body">
+
+      <!-- Left Sidebar -->
+      <aside class="cv-sidebar">
+        <!-- Education -->
+        <section>
+          <div class="sec-head">
+            <span class="sec-icon" aria-hidden="true"><i class="fa-solid fa-graduation-cap"></i></span>
+            <h2 class="sec-title">Education</h2>
+          </div>
+          <div class="edu-card">
+            <span class="edu-pill">Academic Degree &middot; Pursuing</span>
+            <div class="edu-name">B.Com &mdash; Accounting &amp; Finance</div>
+            <div class="edu-inst">Indira Gandhi National Open University (IGNOU)</div>
+          </div>
+          <div class="edu-card">
+            <span class="edu-pill">Professional &middot; In Preparation</span>
+            <div class="edu-name">US CMA &mdash; Certified Management Accountant</div>
+            <div class="edu-inst">Institute of Management Accountants (IMA), USA</div>
+          </div>
+          <div class="edu-card">
+            <span class="edu-pill">Completed</span>
+            <div class="edu-name">Higher Secondary Education</div>
+            <div class="edu-inst">GVHSS Arimbra</div>
+          </div>
+        </section>
+
+        <!-- Technical Skills -->
+        <section>
+          <div class="sec-head">
+            <span class="sec-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span>
+            <h2 class="sec-title">Technical Skills</h2>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Accounting &amp; Tax</div>
+            <div class="pill-wrap">
+              <span class="skill-pill">Zoho Books</span>
+              <span class="skill-pill">Tally Prime</span>
+              <span class="skill-pill">GST</span>
+              <span class="skill-pill">GSTR-1 / 2B / 3B</span>
+              <span class="skill-pill">TDS &amp; TCS</span>
+              <span class="skill-pill">E-way Bill</span>
+              <span class="skill-pill">Bank Reconciliation</span>
+              <span class="skill-pill">AP / AR</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">E-commerce</div>
+            <div class="pill-wrap">
+              <span class="skill-pill">Amazon Seller Central</span>
+              <span class="skill-pill">Flipkart Seller Hub</span>
+              <span class="skill-pill">Shopify</span>
+              <span class="skill-pill">Tata 1mg</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">MIS &amp; Productivity</div>
+            <div class="pill-wrap">
+              <span class="skill-pill">Microsoft Excel</span>
+              <span class="skill-pill">Google Sheets</span>
+              <span class="skill-pill">MIS Reporting</span>
+              <span class="skill-pill">Data Analysis</span>
+              <span class="skill-pill">MS Word</span>
+              <span class="skill-pill">PowerPoint</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">Payments &amp; Logistics</div>
+            <div class="pill-wrap">
+              <span class="skill-pill">Razorpay</span>
+              <span class="skill-pill">PhonePe</span>
+              <span class="skill-pill">GoKwik</span>
+              <span class="skill-pill">Snapmint</span>
+              <span class="skill-pill">DTDC</span>
+              <span class="skill-pill">India Post</span>
+            </div>
+          </div>
+          <div class="skill-group">
+            <div class="skill-label">AI &amp; Productivity</div>
+            <div class="pill-wrap">
+              <span class="skill-pill">ChatGPT</span>
+              <span class="skill-pill">Claude</span>
+              <span class="skill-pill">Gemini</span>
+              <span class="skill-pill">Antigravity</span>
+            </div>
+          </div>
+        </section>
+      </aside>
+
+      <!-- Right Main Column -->
+      <div class="cv-main">
+        <!-- Executive Summary -->
+        <section>
+          <div class="sec-head">
+            <span class="sec-icon" aria-hidden="true"><i class="fa-solid fa-user-tie"></i></span>
+            <h2 class="sec-title">Executive Profile</h2>
+          </div>
+          <p class="summary-box">
+            Results-oriented Accounts Executive &amp; E-commerce Specialist combining commercial accounting discipline with hands-on marketplace operations. Proven in managing end-to-end AP/AR, GST compliance support, financial reconciliations, and channel-wise MIS reporting for high-volume retail and D2C workflows. Currently advancing expertise in management accounting, financial planning, and business finance through an ongoing B.Com in Accounting &amp; Finance and US CMA studies.
+          </p>
+        </section>
+
+        <!-- Experience Timeline -->
+        <section>
+          <div class="sec-head">
+            <span class="sec-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
+            <h2 class="sec-title">Professional Experience</h2>
+          </div>
+
+          <div class="exp-banner">
+            <div>
+              <div class="exp-role">Accounts Executive &amp; E-commerce Specialist</div>
+              <div class="exp-org">Team Green Innovations Private Limited (GOODAIR) &middot; Full-Time &middot; Kerala, India</div>
+            </div>
+            <span class="exp-badge">Apr 2025 &ndash; Dec 2026</span>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-group">
+              <span class="tl-node" aria-hidden="true"></span>
+              <div class="tl-title">Accounting &amp; Finance Operations</div>
+              <ul class="tl-list">
+                <li>Administered Accounts Payable (AP) and Accounts Receivable (AR) workflows, ledger maintenance, and balance clearing.</li>
+                <li>Executed bank, credit card, and petty cash reconciliations with accurate voucher documentation.</li>
+                <li>Processed sales and purchase invoices and maintained structured financial records for audit readiness.</li>
+                <li>Supported GST compliance across GSTR-1, GSTR-2B reconciliation, and GSTR-3B workings.</li>
+                <li>Prepared TDS/TCS workings, e-way bill documentation, and branch-wise GST reconciliations.</li>
+                <li>Coordinated vendor and customer account follow-ups to resolve ledger discrepancies.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <span class="tl-node" aria-hidden="true"></span>
+              <div class="tl-title">E-commerce Operations</div>
+              <ul class="tl-list">
+                <li>Directed daily seller operations across Amazon Seller Central, Flipkart Seller Hub, and Shopify storefronts.</li>
+                <li>Coordinated Tata 1mg marketplace orders, inventory updates, and periodic sales summaries.</li>
+                <li>Reconciled marketplace and D2C settlements against payment gateway credits (Razorpay, PhonePe, GoKwik, Snapmint).</li>
+                <li>Managed return tracking, return sheets, and credit note preparation across sales channels.</li>
+                <li>Tracked website ROAS metrics and partnered with DTDC and India Post for dispatch coordination.</li>
+              </ul>
+            </div>
+
+            <div class="tl-group">
+              <span class="tl-node" aria-hidden="true"></span>
+              <div class="tl-title">Business Operations &amp; MIS Reporting</div>
+              <ul class="tl-list">
+                <li>Built and maintained daily and monthly sales dashboards and business performance reports in Excel and Google Sheets.</li>
+                <li>Coordinated B2B customer accounts, commercial documentation, and offline sales tracking.</li>
+                <li>Tracked branch-wise inventory sheets and conducted physical stock verification exercises.</li>
+                <li>Consolidated operational data into structured MIS reports to support management review.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Core Competencies -->
+        <section>
+          <div class="sec-head">
+            <span class="sec-icon" aria-hidden="true"><i class="fa-solid fa-compass"></i></span>
+            <h2 class="sec-title">Core Competencies</h2>
+          </div>
+          <div class="comp-grid">
+            <div class="comp-card">
+              <div class="comp-card-title">Accounting</div>
+              <div class="comp-tags">Accounting Operations &middot; Financial Accounting &middot; AP &amp; AR &middot; GST Compliance</div>
+            </div>
+            <div class="comp-card">
+              <div class="comp-card-title">Finance</div>
+              <div class="comp-tags">Financial Reconciliation &middot; Bank &amp; Card Clearing &middot; Data Management &middot; Audit Support</div>
+            </div>
+            <div class="comp-card">
+              <div class="comp-card-title">E-commerce</div>
+              <div class="comp-tags">Marketplace Operations &middot; Settlement Reconciliation &middot; Returns &amp; Credit Notes &middot; ROAS Monitoring</div>
+            </div>
+            <div class="comp-card">
+              <div class="comp-card-title">Business Operations</div>
+              <div class="comp-tags">MIS Reporting &middot; Business Analytics &middot; Inventory Management &middot; Vendor &amp; B2B Coordination</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Bottom Signature Strip -->
+    <div class="cv-foot">
+      <div class="cv-foot-text">
+        <strong>Mohammed Jaazil V</strong> &middot; Melmuri, Malappuram, Kerala, India &middot; Updated December 2026
+      </div>
+      <span class="cv-foot-sig" role="img" aria-label="Signature of Mohammed Jaazil V"></span>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const saved = localStorage.getItem('portavia-theme');
+      if (saved === 'light' || saved === 'dark') {
+        root.setAttribute('data-theme', saved);
+      }
+      const btn = document.getElementById('cvThemeBtn');
+      if (btn) {
+        btn.addEventListener('click', function () {
+          const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+          root.setAttribute('data-theme', next);
+          localStorage.setItem('portavia-theme', next);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
