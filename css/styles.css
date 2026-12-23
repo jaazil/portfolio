@@ -2444,55 +2444,6 @@ body::before {
   opacity: 0.55;
 }
 
-/* ==========================================================================
-   REAL-TIME GOOEY LIQUID DROPLET BRIDGE (HOME OVAL -> ABOUT OVAL ON SCROLL)
-   ========================================================================== */
-#about.section-divider {
-  border-top-color: transparent;
-}
-
-.liquid-drip-overlay {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 1;
-  overflow: visible;
-}
-
-.liquid-drip-group circle {
-  fill: var(--accent);
-  opacity: 0.92;
-  transition: fill 0.4s ease;
-}
-
-.liquid-drip-ripple {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  opacity: 0;
-  transition: stroke 0.4s ease;
-}
-
-main {
-  z-index: 2;
-}
-
-#home .hero-stage {
-  will-change: transform, opacity;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .liquid-drip-overlay {
-    display: none !important;
-  }
-  #home .hero-stage {
-    transform: none !important;
-    opacity: 1 !important;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {
     animation-duration: 0.01ms !important;
@@ -2704,7 +2655,7 @@ main {
 
 main {
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
 @keyframes auroraDrift {

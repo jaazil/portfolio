@@ -357,107 +357,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3 & 6. Scroll-linked Experience Timeline Rail Fill + Floating Icon Parallax + Gooey Liquid Water Drop Bridge
+  // 3 & 6. Scroll-linked Experience Timeline Rail Fill + Floating Icon Parallax
   const expTimeline = document.querySelector('.exp-timeline');
   const expNodes = Array.from(document.querySelectorAll('.exp-timeline .exp-node'));
   const floatIcons = Array.from(document.querySelectorAll('.platforms-glass-layer .glass-float-icon'));
-  const heroStage = document.querySelector('#home .hero-stage');
-  const heroBlobSlot = document.getElementById('heroPortraitSlot');
-  const aboutBlobSlot = document.getElementById('aboutPortraitSlot');
-  const dripOverlay = document.getElementById('liquidDripOverlay');
-  const dTop = document.getElementById('dripAnchorTop');
-  const dNeck1 = document.getElementById('dripNeck1');
-  const dNeck2 = document.getElementById('dripNeck2');
-  const dDrop = document.getElementById('dripDrop');
-  const dTrail = document.getElementById('dripTrail');
-  const dBot = document.getElementById('dripAnchorBot');
-  const dRipple = document.getElementById('dripRipple');
 
-  function setCircle(el, x, y, r) {
-    if (!el) return;
-    el.setAttribute('cx', x.toFixed(1));
-    el.setAttribute('cy', y.toFixed(1));
-    el.setAttribute('r', Math.max(0, r).toFixed(1));
-  }
-
-  function quadPt(x0, y0, cx, cy, x1, y1, t) {
-    const u = 1 - t;
-    return [
-      u * u * x0 + 2 * u * t * cx + t * t * x1,
-      u * u * y0 + 2 * u * t * cy + t * t * y1,
-    ];
-  }
-
-  if (!reducedMotion && (expTimeline || floatIcons.length || dripOverlay)) {
+  if (!reducedMotion && (expTimeline || floatIcons.length)) {
     let scrollTicking = false;
 
     function updateScrollEffects() {
       scrollTicking = false;
       const vh = window.innerHeight || 900;
-
-      // Gooey Liquid Water Drop connecting #home oval ring -> #about oval ring while scrolling
-      if (dripOverlay && heroBlobSlot && aboutBlobSlot && dDrop) {
-        const hR = heroBlobSlot.getBoundingClientRect();
-        const aR = aboutBlobSlot.getBoundingClientRect();
-        const sy = Math.max(0, window.scrollY || 0);
-        // Progress 0 at top of page -> 1 when About oval reaches center viewport
-        const totalDist = Math.max(360, (aR.top + sy) - (hR.top + sy) - vh * 0.14);
-        const p = Math.max(0, Math.min(1, sy / totalDist));
-
-        if (p <= 0.01 || p >= 0.995) {
-          [dTop, dNeck1, dNeck2, dDrop, dTrail, dBot].forEach(el => setCircle(el, -200, -200, 0));
-          if (dRipple) {
-            setCircle(dRipple, -200, -200, 0);
-            dRipple.style.opacity = '0';
-          }
-        } else {
-          // Exact anchor points on bottom of Home oval & top of About oval
-          const x0 = hR.left + hR.width * 0.5;
-          const y0 = hR.bottom - 14;
-          const x1 = aR.left + aR.width * 0.5;
-          const y1 = aR.top + 16;
-          // Graceful curved arc swaying organically toward the right
-          const midX = (x0 + x1) * 0.5 + (x1 - x0) * 0.22;
-          const midY = (y0 + y1) * 0.5;
-
-          // Smooth ease-in-out curve for liquid gravity fall
-          const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-          const [dx, dy] = quadPt(x0, y0, midX, midY, x1, y1, e);
-          const [tx, ty] = quadPt(x0, y0, midX, midY, x1, y1, Math.max(0, e - 0.11));
-          const [n1x, n1y] = quadPt(x0, y0, midX, midY, x1, y1, Math.min(0.42, e * 0.55));
-          const [n2x, n2y] = quadPt(x0, y0, midX, midY, x1, y1, Math.max(0.55, 1 - (1 - e) * 0.55));
-
-          // Phase envelopes: stretch out from Home -> detach & fall as glossy droplet -> merge into About
-          const topPull = Math.max(0, 1 - p * 2.15);          // detaches cleanly around p=0.46
-          const botPull = Math.max(0, (p - 0.54) / 0.46);     // stretches up from About ring as drop nears
-          const midBell = Math.sin(p * Math.PI);              // peaks mid-flight
-
-          setCircle(dTop, x0, y0 + (1 - topPull) * 16, topPull * 30);
-          setCircle(dNeck1, n1x, n1y, topPull * 17);
-          setCircle(dDrop, dx, dy, 13 + midBell * 15);
-          setCircle(dTrail, tx, ty, (8 + midBell * 9) * (1 - Math.abs(p - 0.5) * 0.7));
-          setCircle(dNeck2, n2x, n2y, botPull * 18);
-          setCircle(dBot, x1, y1 - (1 - botPull) * 14, botPull * 30);
-
-          // Soft splash ripple ring on About oval as droplet lands (p = 0.78 -> 0.99)
-          if (dRipple) {
-            if (p > 0.76) {
-              const rp = Math.min(1, (p - 0.76) / 0.23);
-              setCircle(dRipple, x1, y1, 16 + rp * 54);
-              dRipple.style.opacity = ((1 - rp) * 0.7).toFixed(3);
-            } else {
-              dRipple.style.opacity = '0';
-            }
-          }
-        }
-      }
-
-      if (heroStage) {
-        const sy = Math.max(0, window.scrollY || 0);
-        const hp = Math.max(0, Math.min(1, sy / Math.max(420, vh * 0.72)));
-        heroStage.style.transform = hp > 0.002 ? `translate3d(0, ${(hp * -26).toFixed(1)}px, 0) scale(${(1 - hp * 0.025).toFixed(4)})` : '';
-        heroStage.style.opacity = hp > 0.002 ? `${(1 - hp * 0.22).toFixed(3)}` : '';
-      }
 
       // 3. Experience timeline progress fill & node lighting
       if (expTimeline) {
