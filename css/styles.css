@@ -1309,6 +1309,28 @@ textarea:focus-visible {
   flex-shrink: 0;
 }
 
+.cap-card.is-full {
+  grid-column: 1 / -1;
+}
+
+.cap-card.is-full .cap-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 28px;
+}
+
+@media (max-width: 1080px) {
+  .cap-card.is-full .cap-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .cap-card.is-full .cap-list {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ==========================================================================
    4. SOFTWARE & TOOLS SECTION (SEPARATE FROM PLATFORMS, NO % BARS)
    ========================================================================== */

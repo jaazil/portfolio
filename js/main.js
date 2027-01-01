@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const islandStates = {
     home:       { main: 'Available for work', sub: '', dot: 'green' },
     about:      { main: 'About Me',           sub: 'B.Com & US CMA', dot: 'lime' },
-    expertise:  { main: 'Expertise',          sub: '6 Core Areas', dot: 'lime' },
+    expertise:  { main: 'Expertise',          sub: '7 Core Areas', dot: 'lime' },
     software:   { main: 'Software',           sub: '10 Tools', dot: 'lime' },
     platforms:  { main: 'Platforms',          sub: '10 Platforms', dot: 'lime' },
     experience: { main: 'Experience',         sub: 'Apr 2025 – Dec 2026', dot: 'lime' },
